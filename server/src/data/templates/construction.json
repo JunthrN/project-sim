@@ -1,0 +1,77 @@
+{
+  "id": "construction",
+  "name": "Construction / Infrastructure",
+  "budget": 2000000,
+  "timelineTurns": 16,
+  "deliverables": [
+    "Planning Permission",
+    "Foundation Complete",
+    "Structural Frame",
+    "Fit-Out",
+    "Final Inspection Sign-off"
+  ],
+  "roles": [
+    { "title": "CEO", "department": "Executive", "actionPoints": 4, "permissions": ["approve_budget", "cut_scope", "emergency_fund", "hire", "negotiate", "escalate", "request_update"], "isGmRole": true },
+    { "title": "Project Director", "department": "Management", "actionPoints": 4, "permissions": ["hire", "submit_deliverable", "escalate", "negotiate", "request_update"] },
+    { "title": "Site Manager", "department": "Construction", "actionPoints": 3, "permissions": ["hire", "submit_deliverable", "escalate", "request_update"] },
+    { "title": "Structural Engineer", "department": "Construction", "actionPoints": 3, "permissions": ["submit_deliverable", "escalate", "request_update"] },
+    { "title": "Contractor A", "department": "Construction", "actionPoints": 2, "permissions": ["submit_deliverable", "escalate"] },
+    { "title": "Contractor B", "department": "Construction", "actionPoints": 2, "permissions": ["submit_deliverable", "escalate"] },
+    { "title": "Contractor C", "department": "Construction", "actionPoints": 2, "permissions": ["submit_deliverable", "escalate"] },
+    { "title": "Council Liaison", "department": "Regulatory", "actionPoints": 3, "permissions": ["submit_deliverable", "negotiate", "escalate", "request_update"] },
+    { "title": "Investor", "department": "Stakeholders", "actionPoints": 2, "permissions": ["escalate", "request_update"] }
+  ],
+  "eventPool": [
+    {
+      "type": "planning_delay",
+      "title": "Planning Permission Delayed",
+      "description": "The council has flagged additional requirements for planning approval, stalling groundwork.",
+      "severity": "high",
+      "responseOptions": [
+        { "label": "Hire planning consultant", "apCost": 2, "budgetImpact": -80000, "timelineImpact": -1 },
+        { "label": "Appeal decision — wait", "apCost": 1, "budgetImpact": 0, "timelineImpact": -2 }
+      ]
+    },
+    {
+      "type": "material_shortage",
+      "title": "Material Shortage",
+      "description": "Key construction materials are back-ordered due to supply chain disruption.",
+      "severity": "medium",
+      "responseOptions": [
+        { "label": "Source premium alternative supplier", "apCost": 2, "budgetImpact": -120000, "timelineImpact": 0 },
+        { "label": "Wait for original supply", "apCost": 1, "budgetImpact": 0, "timelineImpact": -2 }
+      ]
+    },
+    {
+      "type": "weather_stoppage",
+      "title": "Severe Weather Stoppage",
+      "description": "Extreme weather has halted site work for two weeks. Safety regulations prevent continuation.",
+      "severity": "medium",
+      "responseOptions": [
+        { "label": "Accept delay, revise schedule", "apCost": 1, "budgetImpact": -30000, "timelineImpact": -1 },
+        { "label": "Accelerate other workstreams", "apCost": 3, "budgetImpact": -60000, "timelineImpact": 0 }
+      ]
+    },
+    {
+      "type": "contractor_dispute",
+      "title": "Contractor Dispute",
+      "description": "A contractor is threatening to walk off site over a payment dispute.",
+      "severity": "high",
+      "responseOptions": [
+        { "label": "Settle and pay early", "apCost": 2, "budgetImpact": -150000, "timelineImpact": 0 },
+        { "label": "Negotiate payment plan", "apCost": 2, "budgetImpact": -50000, "timelineImpact": -1 },
+        { "label": "Replace contractor", "apCost": 3, "budgetImpact": -200000, "timelineImpact": -2 }
+      ]
+    },
+    {
+      "type": "cost_overrun_audit",
+      "title": "Cost Overrun Audit",
+      "description": "Investors have triggered an audit after noticing budget burn rate exceeds projections.",
+      "severity": "high",
+      "responseOptions": [
+        { "label": "Full audit cooperation", "apCost": 3, "budgetImpact": 0, "timelineImpact": -1 },
+        { "label": "Present revised budget plan", "apCost": 2, "budgetImpact": 0, "timelineImpact": 0 }
+      ]
+    }
+  ]
+}

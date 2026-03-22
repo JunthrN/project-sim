@@ -1,0 +1,78 @@
+{
+  "id": "event",
+  "name": "Event Planning",
+  "budget": 150000,
+  "timelineTurns": 8,
+  "deliverables": [
+    "Venue Booked",
+    "Sponsors Confirmed",
+    "Vendor Contracts Signed",
+    "Marketing Campaign Live",
+    "Day-of Logistics Finalised"
+  ],
+  "roles": [
+    { "title": "Event Director", "department": "Management", "actionPoints": 4, "permissions": ["approve_budget", "cut_scope", "emergency_fund", "hire", "negotiate", "escalate", "request_update"], "isGmRole": true },
+    { "title": "Logistics Manager", "department": "Operations", "actionPoints": 3, "permissions": ["hire", "submit_deliverable", "escalate", "negotiate", "request_update"] },
+    { "title": "Venue Coordinator", "department": "Operations", "actionPoints": 3, "permissions": ["submit_deliverable", "escalate", "negotiate", "request_update"] },
+    { "title": "Vendor Manager", "department": "Operations", "actionPoints": 3, "permissions": ["hire", "submit_deliverable", "escalate", "negotiate", "request_update"] },
+    { "title": "Sponsor Liaison", "department": "Commercial", "actionPoints": 3, "permissions": ["submit_deliverable", "escalate", "negotiate", "request_update"] },
+    { "title": "Volunteer Coordinator", "department": "Operations", "actionPoints": 2, "permissions": ["hire", "submit_deliverable", "escalate"] },
+    { "title": "Marketing Lead", "department": "Marketing", "actionPoints": 3, "permissions": ["submit_deliverable", "escalate", "negotiate", "request_update"] }
+  ],
+  "eventPool": [
+    {
+      "type": "venue_cancellation",
+      "title": "Venue Cancellation",
+      "description": "Your booked venue has double-booked and cancelled. You need a new venue urgently.",
+      "severity": "crisis",
+      "responseOptions": [
+        { "label": "Book premium emergency venue", "apCost": 3, "budgetImpact": -25000, "timelineImpact": -1 },
+        { "label": "Find alternative lower-cost venue", "apCost": 2, "budgetImpact": -8000, "timelineImpact": -1 },
+        { "label": "Negotiate reinstatement with legal threat", "apCost": 2, "budgetImpact": 0, "timelineImpact": -1 }
+      ]
+    },
+    {
+      "type": "sponsor_withdraws",
+      "title": "Sponsor Withdrawal",
+      "description": "A major sponsor has pulled out citing internal restructuring. Significant funding gap opens.",
+      "severity": "high",
+      "responseOptions": [
+        { "label": "Emergency sponsor outreach", "apCost": 3, "budgetImpact": -5000, "timelineImpact": 0 },
+        { "label": "Scale back event scope", "apCost": 2, "budgetImpact": 15000, "timelineImpact": 0 },
+        { "label": "Self-fund the gap", "apCost": 1, "budgetImpact": -30000, "timelineImpact": 0 }
+      ]
+    },
+    {
+      "type": "bad_press",
+      "title": "Negative Press Coverage",
+      "description": "An unflattering article has been published about the event organisation. Ticket sales are slowing.",
+      "severity": "medium",
+      "responseOptions": [
+        { "label": "PR crisis response campaign", "apCost": 2, "budgetImpact": -10000, "timelineImpact": 0 },
+        { "label": "Ignore and focus on execution", "apCost": 0, "budgetImpact": -5000, "timelineImpact": 0 }
+      ]
+    },
+    {
+      "type": "weather_risk",
+      "title": "Adverse Weather Forecast",
+      "description": "Severe weather is forecast for event day. Contingency planning required.",
+      "severity": "high",
+      "responseOptions": [
+        { "label": "Hire weather contingency cover", "apCost": 2, "budgetImpact": -12000, "timelineImpact": 0 },
+        { "label": "Move to indoor backup venue", "apCost": 3, "budgetImpact": -18000, "timelineImpact": -1 },
+        { "label": "Proceed as planned — take the risk", "apCost": 0, "budgetImpact": 0, "timelineImpact": 0 }
+      ]
+    },
+    {
+      "type": "ticket_sales_slow",
+      "title": "Ticket Sales Below Target",
+      "description": "Ticket sales are 40% below projections. Revenue shortfall threatens event viability.",
+      "severity": "high",
+      "responseOptions": [
+        { "label": "Boost marketing spend", "apCost": 2, "budgetImpact": -15000, "timelineImpact": 0 },
+        { "label": "Reduce ticket price — increase volume", "apCost": 1, "budgetImpact": -10000, "timelineImpact": 0 },
+        { "label": "Partner with influencer", "apCost": 2, "budgetImpact": -8000, "timelineImpact": 0 }
+      ]
+    }
+  ]
+}

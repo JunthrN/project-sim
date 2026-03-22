@@ -1,0 +1,79 @@
+{
+  "id": "software",
+  "name": "Software Product Launch",
+  "budget": 500000,
+  "timelineTurns": 12,
+  "deliverables": [
+    "Requirements Document",
+    "MVP Build",
+    "QA Sign-off",
+    "Marketing Campaign",
+    "Go-Live"
+  ],
+  "roles": [
+    { "title": "CEO", "department": "Executive", "actionPoints": 4, "permissions": ["approve_budget", "cut_scope", "emergency_fund", "hire", "negotiate", "escalate", "request_update"], "isGmRole": true },
+    { "title": "CTO", "department": "Technology", "actionPoints": 3, "permissions": ["hire", "submit_deliverable", "escalate", "negotiate", "request_update"] },
+    { "title": "Project Manager", "department": "Technology", "actionPoints": 4, "permissions": ["hire", "submit_deliverable", "escalate", "negotiate", "request_update"] },
+    { "title": "Lead Developer", "department": "Technology", "actionPoints": 3, "permissions": ["submit_deliverable", "escalate", "request_update"] },
+    { "title": "QA Lead", "department": "Technology", "actionPoints": 3, "permissions": ["submit_deliverable", "escalate", "request_update"] },
+    { "title": "Marketing Lead", "department": "Marketing", "actionPoints": 3, "permissions": ["submit_deliverable", "escalate", "negotiate", "request_update"] },
+    { "title": "External Contractor", "department": "Technology", "actionPoints": 2, "permissions": ["submit_deliverable", "escalate"] },
+    { "title": "External Contractor", "department": "Technology", "actionPoints": 2, "permissions": ["submit_deliverable", "escalate"] },
+    { "title": "Stakeholder", "department": "Stakeholders", "actionPoints": 2, "permissions": ["escalate", "request_update"] },
+    { "title": "Stakeholder", "department": "Stakeholders", "actionPoints": 2, "permissions": ["escalate", "request_update"] }
+  ],
+  "eventPool": [
+    {
+      "type": "scope_creep",
+      "title": "Scope Creep",
+      "description": "A key stakeholder has requested significant new features mid-project. This threatens timeline and budget.",
+      "severity": "high",
+      "responseOptions": [
+        { "label": "Accept scope — extend timeline", "apCost": 2, "budgetImpact": -30000, "timelineImpact": -2 },
+        { "label": "Negotiate reduced scope", "apCost": 2, "budgetImpact": -10000, "timelineImpact": -1 },
+        { "label": "Decline — stick to plan", "apCost": 1, "budgetImpact": 0, "timelineImpact": 0 }
+      ]
+    },
+    {
+      "type": "dev_sick_leave",
+      "title": "Developer Sick Leave",
+      "description": "Your lead developer has gone on extended sick leave. Development velocity drops significantly.",
+      "severity": "medium",
+      "responseOptions": [
+        { "label": "Hire emergency contractor", "apCost": 2, "budgetImpact": -25000, "timelineImpact": 0 },
+        { "label": "Redistribute tasks internally", "apCost": 1, "budgetImpact": 0, "timelineImpact": -1 }
+      ]
+    },
+    {
+      "type": "security_audit_fail",
+      "title": "Security Audit Failed",
+      "description": "An unexpected security audit has flagged critical vulnerabilities. Remediation required before launch.",
+      "severity": "high",
+      "responseOptions": [
+        { "label": "Halt and remediate immediately", "apCost": 3, "budgetImpact": -50000, "timelineImpact": -2 },
+        { "label": "Partial fix and document risk", "apCost": 2, "budgetImpact": -20000, "timelineImpact": -1 }
+      ]
+    },
+    {
+      "type": "investor_pressure",
+      "title": "Investor Pressure",
+      "description": "Investors are demanding an early demo and updated roadmap. Management time will be diverted.",
+      "severity": "medium",
+      "responseOptions": [
+        { "label": "Prepare full demo and roadmap", "apCost": 2, "budgetImpact": -10000, "timelineImpact": -1 },
+        { "label": "Send written update only", "apCost": 1, "budgetImpact": 0, "timelineImpact": 0 }
+      ]
+    },
+    {
+      "type": "competitor_launches",
+      "title": "Competitor Launches First",
+      "description": "A competitor has just launched a similar product. Pressure is on to accelerate or differentiate.",
+      "severity": "high",
+      "responseOptions": [
+        { "label": "Accelerate launch — cut QA", "apCost": 2, "budgetImpact": 10000, "timelineImpact": 2 },
+        { "label": "Add differentiating feature", "apCost": 3, "budgetImpact": -40000, "timelineImpact": -1 },
+        { "label": "Stay the course", "apCost": 1, "budgetImpact": 0, "timelineImpact": 0 }
+      ]
+    }
+  ]
+}
